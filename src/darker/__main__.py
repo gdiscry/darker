@@ -427,7 +427,7 @@ def print_source(new: TextDocument, use_color: bool) -> None:
         else:
             print(highlight(new.string, PythonLexer(), TerminalFormatter()), end="")
     else:
-        print(new.string, end="")
+        sys.stdout.buffer.write(new.encoded_string)
 
 
 def _import_pygments():  # type: ignore
